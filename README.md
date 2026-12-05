@@ -1,8 +1,17 @@
-# Manzoor Sons website — Phase 1
+# Manzoor Sons website — Phase 1 + Phase 2
 
 ## Status
-Written but NOT yet installed, built, type-checked or linted with Next.js/Prisma (no package access where it was written).
-Run the commands below before treating it as working.
+Phase 2 code has NOT been through `next build`, ESLint, a full type check or a real Prisma connection where it was written (no package access). Run those before deploying.
+
+## Admin setup
+1. Back up the database, then run `npx prisma migrate status` and `npm run db:migrate`. Migration `0002_admin_gallery` only adds tables and the 19 gallery rows. Never use `migrate reset` or `db push` on production.
+   If status lists `0001_init` as pending but the inquiry tables already exist, first run `npx prisma migrate resolve --applied 0001_init`.
+2. Set `HASH_SECRET` (32+ random characters).
+3. Run `npm run admin:create` with `.env` pointing at the target database. Running it again for the same email resets that password.
+4. Sign in at `/admin/login`.
+5. Optional uploads: set the three `CLOUDINARY_*` variables and redeploy.
+
+Pending on the dashboard means Contacted, Under Discussion or Quotation Sent. Every new admin page, server action and route must call `requireAdmin()` / `getAdmin()` itself.
 
 ## Local setup (Node 20.9+, PostgreSQL)
     npm install            # creates package-lock.json: commit it
@@ -28,14 +37,13 @@ An empty migration means they match.
 5. Add your domain, set `NEXT_PUBLIC_SITE_URL` to it and redeploy.
 
 Never commit `.env`. Turn on your database provider's automatic backups.
-Until the admin panel exists, read inquiries with `npx prisma studio`.
 
 ## Structure
 `src/app` pages and server action · `src/components` UI · `src/content` business text and portfolio · `src/lib` database, validation, SEO · `prisma` schema and migrations.
 
 ## Remaining
-- Phase 2: admin login, dashboard, inquiry management, CSV export, reference image upload, new-inquiry notification.
-- Phase 3: services, portfolio, gallery, testimonials and content management; image storage; seed script.
+- Not yet built: visitor reference-image upload on the quote form, new-inquiry notification.
+- Phase 3: services, portfolio, testimonials and content management; gallery categories and projects management.
 - Phase 4: blog, SEO management, ad placements, further structured data.
 - Phase 5: CSP, stronger rate limiting, end-to-end and authorization tests, device and performance testing.
 - Phase 6: final ZIP and documentation.

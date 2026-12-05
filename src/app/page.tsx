@@ -2,11 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import ServiceCards from "@/components/ServiceCards";
-import Gallery from "@/components/Gallery";
+import PublicGallery from "@/components/PublicGallery";
 import Cta from "@/components/Cta";
 import ContactBlock from "@/components/ContactBlock";
 import { img } from "@/content/portfolio";
 
+// Re-read gallery changes at most every 5 minutes (admin edits also revalidate immediately).
+export const revalidate = 300;
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const why = [["Established legacy","80 years of business legacy."],["Event planning","Discussion of layout, timings and requirements."],["Decoration","Stages, florals, drapery and lighting."],["Catering","Buffet service and table settings."],["Tents & infrastructure","Tent manufacturing, marquees and stages."]];
@@ -29,7 +31,7 @@ export default function Home() {
         <div><h2>80 Years of Experience</h2><p>Manzoor Sons Caterers Decorators &amp; Tent Manufacturers brings an 80-year business legacy to celebrations and formal occasions, from its base in Clifton, Karachi.</p><Link href="/about" className="more">About Manzoor Sons →</Link></div>
       </section>
       <section className="wrap"><h2>Our Services</h2><ServiceCards /></section>
-      <section className="dark"><div className="wrap"><h2>Featured Portfolio</h2><Gallery limit={9} /><Link href="/portfolio" className="more">See the full portfolio →</Link></div></section>
+      <section className="dark"><div className="wrap"><h2>Featured Portfolio</h2><PublicGallery limit={9} /><Link href="/portfolio" className="more">See the full portfolio →</Link></div></section>
       <section className="wrap"><h2>Why Choose Manzoor Sons</h2><ul className="why">{why.map(([h, p]) => <li key={h}><h3>{h}</h3><p>{p}</p></li>)}</ul></section>
       <section className="wrap"><h2>Our Process</h2><ol className="steps">{steps.map((s) => <li key={s}>{s}</li>)}</ol></section>
       {/* Testimonials appear here once genuine ones can be entered in the admin panel (Phase 3). */}
