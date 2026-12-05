@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum InquiryStatus {
+  NEW
+  CONTACTED
+  UNDER_DISCUSSION
+  QUOTATION_SENT
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+model Inquiry {
+  id              String        @id @default(cuid())
+  reference       String        @unique
+  dedupeKey       String        @unique
+  ipHash          String
+  status          InquiryStatus @default(NEW)
+  fullName        String
+  email           String
+  phone           String
+  whatsapp        String
+  city            String
+  country         String
+  eventType       String
+  eventDate       DateTime      @db.Date
+  altDate         DateTime?     @db.Date
+  location        String
+  guests          Int
+  setting         String
+  duration        String
+  requirements    String[]
+  otherNeeds      String?
+  budget          String?
+  description     String
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  notes           InquiryNote[]
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
+}
+
+model InquiryNote {
+  id        String   @id @default(cuid())
+  inquiryId String
+  body      String
+  createdAt DateTime @default(now())
+  inquiry   Inquiry  @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+
+  @@index([inquiryId])
+}
